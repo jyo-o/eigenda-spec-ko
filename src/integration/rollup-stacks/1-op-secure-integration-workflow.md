@@ -69,7 +69,7 @@ op-node가 합의에 도달하기 위해 했던 일을 그대로 반복하는 �
 
 데이터는 프리이미지 오라클 (preimage oracle) 형태로 FPVM에 제공된다. OP 스펙은 프리이미지 오라클 내 모든 데이터가 L1에서 검증 가능하도록 규칙을 정의한다.
 
-### Hokulea
+### Hokulea (호쿨레아)
 
 Hokulea는 Kona 도출 파이프라인이 노출하는 trait들을 사용해 EigenDA를 데이터 가용성 (Data Availability, DA) 소스로 통합한다. Hokulea는 도출 파이프라인의 EigenDA 부분에 대한 trait과 구현을 제공하므로, 이러한 로직이 Kona와 함께 ELF로 컴파일될 수 있다.
 
@@ -82,7 +82,7 @@ Hokulea는 Kona 도출 파이프라인이 노출하는 trait들을 사용해 Eig
 - EigenDA 인증서로부터 롤업 페이로드 (payload)를 결정적으로 도출
 - 도출 파이프라인을 멈출 수 있는 DA Cert를 폐기
 
-### Canoe
+### Canoe (카누)
 
 우리는 [**Canoe**](https://github.com/Layr-Labs/hokulea/tree/master/canoe#1protocol-overview)라는 Rust 라이브러리를 개발했다. 이는 zk validity proof를 사용해 L1이나 zkVM 내에서 cert 유효성을 효율적으로 검증한다.
 

@@ -4,7 +4,7 @@
 
 ![rollup-contracts](../../assets/integration/contracts-rollup.png)
 
-### EigenDACertVerifier
+### EigenDACertVerifier (EigenDA 인증서 검증자)
 
 이 컨트랙트의 주요 용도는 `DACerts`를 검증하는 데 사용되는 checkDACert 함수를 노출하는 것이다. 이 함수의 로직은 [Cert Validation](./6-secure-integration.md#cert-validation) 섹션에 설명되어 있다.
 
@@ -12,7 +12,7 @@
 
 CertVerifier 배포 절차는 [github](https://github.com/Layr-Labs/eigenda/blob/26709ca468f176eb23c09f52a3122e5e18681c7d/contracts/script/deploy/certverifier/README.md)에서 확인할 수 있다.
 
-### EigenDACertVerifierRouter
+### EigenDACertVerifierRouter (EigenDA 인증서 검증자 라우터)
 
 이 컨트랙트는 주로 EigenDACertVerifier 컨트랙트의 안전한 업그레이드를 지원하는 동시에, 버전 간 호환성을 유지하는 형식으로 커스텀 쿼럼 (quorum) 및 임계값 구성을 가능하게 한다. 이는 다음과 같은 상태 매핑을 유지함으로써 이루어진다.
 ```solidity

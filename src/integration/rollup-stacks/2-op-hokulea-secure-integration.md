@@ -1,4 +1,4 @@
-### Hokulea
+### Hokulea (호쿨레아)
 
 Hokulea는 OP Stack용 EigenDA 블롭 도출 (blob derivation)의 Rust 구현을 제공한다. Hokulea 클라이언트(및 관련 crate들)는 [EigenDA blob derivation section](#eigenda-blob-derivation)에서 설명한 EigenDA 블롭 도출 로직을 구현한다. 이 클라이언트는 OP 합의 Rust 구현인 [Kona](https://github.com/op-rs/kona)에 라이브러리로 임포트되도록 설계되었다.
 

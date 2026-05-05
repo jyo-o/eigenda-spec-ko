@@ -28,23 +28,23 @@ EigenDA 팀은 사용자 대상 컨트랙트 `EigenDACertVerifier` 하나를 유
 
 ## 컨트랙트 개요
 
-| Contract Name                                                         | Project Category     | Deployed Behind ERC1967 Proxy? | Used by Offchain EigenDA Protocol? |
+| 컨트랙트명 (Contract Name)                                            | 프로젝트 분류 (Project Category)                    | ERC1967 프록시 뒤 배포? (Deployed Behind ERC1967 Proxy?) | 오프체인 EigenDA 프로토콜에서 사용? (Used by Offchain EigenDA Protocol?) |
 |-----------------------------------------------------------------------|-----------------------|---------------------------------|----------------------------|
-| [EigenDA Directory](#eigendadirectory)                                | [eigenda](#eigenda-specific-contracts)              | Yes                             | Yes                        |
-| [Service Manager](#eigendaservicemanager)                             | [eigenda](#eigenda-specific-contracts)              | Yes                              | Yes                        |
-| [Threshold Registry](#eigendathresholdregistry)                       | [eigenda](#eigenda-specific-contracts)              | Yes                             | Yes                        |
-| [Relay Registry](#eigendarelayregistry)                               | [eigenda](#eigenda-specific-contracts)              | Yes                             | Yes                        |
-| [Disperser Registry](#eigendadisperserregistry)                       | [eigenda](#eigenda-specific-contracts)              | Yes                             | Yes                        |
-| [Payment Vault](#paymentvault)                                        | [eigenda](#eigenda-specific-contracts)              | Yes                             | Yes                        |
-| [Pauser Registry](#pauserregistry)                                    | [middleware](#middleware-contracts)           | No                              | No                         |
-| [BLS APK Registry](#blsapkregistry)                             | [middleware](#middleware-contracts)           | Yes                             | Yes                        |
-| [Index Registry](#indexregistry)                                      | [middleware](#middleware-contracts)           | Yes                             | Yes                        |
-| [Stake Registry](#stakeregistry)                                      | [middleware](#middleware-contracts)           | Yes                             | Yes                        |
-| [Socket Registry](#socketregistry)                                    | [middleware](#middleware-contracts)           | Yes                             | Yes                        |
-| [Operator State Retriever](#operatorstateretriever)                   | [middleware](#middleware-contracts)           | No                              | Yes                        |
-| [Registry Coordinator](#eigendaregistrycoordinator)                   | [vendored middleware](#middleware-vendored-contracts)  | Yes                             | Yes                        |
-| [Ejections Manager](#eigendaejectionsmanager)                         | [vendored middleware](#middleware-vendored-contracts)  | Yes                             | No                         |
-| [Cert Verifier Router](#eigendaejectionsmanager)                         | [integrations](#integration-contracts)  | Yes                             | No                         |
+| [EigenDA Directory](#eigendadirectory)                                | [eigenda](#eigenda-specific-contracts)              | 예                              | 예                         |
+| [Service Manager](#eigendaservicemanager)                             | [eigenda](#eigenda-specific-contracts)              | 예                              | 예                         |
+| [Threshold Registry](#eigendathresholdregistry)                       | [eigenda](#eigenda-specific-contracts)              | 예                              | 예                         |
+| [Relay Registry](#eigendarelayregistry)                               | [eigenda](#eigenda-specific-contracts)              | 예                              | 예                         |
+| [Disperser Registry](#eigendadisperserregistry)                       | [eigenda](#eigenda-specific-contracts)              | 예                              | 예                         |
+| [Payment Vault](#paymentvault)                                        | [eigenda](#eigenda-specific-contracts)              | 예                              | 예                         |
+| [Pauser Registry](#pauserregistry)                                    | [middleware](#middleware-contracts)                 | 아니오                          | 아니오                     |
+| [BLS APK Registry](#blsapkregistry)                                   | [middleware](#middleware-contracts)                 | 예                              | 예                         |
+| [Index Registry](#indexregistry)                                      | [middleware](#middleware-contracts)                 | 예                              | 예                         |
+| [Stake Registry](#stakeregistry)                                      | [middleware](#middleware-contracts)                 | 예                              | 예                         |
+| [Socket Registry](#socketregistry)                                    | [middleware](#middleware-contracts)                 | 예                              | 예                         |
+| [Operator State Retriever](#operatorstateretriever)                   | [middleware](#middleware-contracts)                 | 아니오                          | 예                         |
+| [Registry Coordinator](#eigendaregistrycoordinator)                   | [vendored middleware](#middleware-vendored-contracts)  | 예                           | 예                         |
+| [Ejections Manager](#eigendaejectionsmanager)                         | [vendored middleware](#middleware-vendored-contracts)  | 예                           | 아니오                     |
+| [Cert Verifier Router](#eigendaejectionsmanager)                      | [integrations](#integration-contracts)              | 예                              | 아니오                     |
 
 
 <br />
@@ -83,7 +83,7 @@ EigenLayer 프로토콜에서의 온체인 AVS 등록, EigenDA V1 배칭, 프로
 
 **오프체인 사용**
 
-TODO
+TODO (작성 예정)
 
 ### [`EigenDAThresholdRegistry`](https://github.com/Layr-Labs/eigenda/blob/98a17e884de40a18ed9744e709ccc109adf273d3/contracts/src/core/EigenDAThresholdRegistry.sol)
 **설명**
@@ -153,7 +153,7 @@ EigenDA 네트워크에 등록된 릴레이의 Ethereum 주소와 DNS 호스트�
 
 **오프체인 사용**
 
-TODO
+TODO (작성 예정)
 
 ### [`EigenDADisperserRegistry`](https://github.com/Layr-Labs/eigenda/blob/98a17e884de40a18ed9744e709ccc109adf273d3/contracts/src/core/EigenDADisperserRegistry.sol)
 
@@ -167,7 +167,7 @@ EigenDA 네트워크에 등록된 디스퍼서의 Ethereum 주소를 담고 있�
 
 **오프체인 사용**
 
-TODO
+TODO (작성 예정)
 
 ### [`PaymentVault`](https://github.com/Layr-Labs/eigenda/blob/98a17e884de40a18ed9744e709ccc109adf273d3/contracts/src/core/PaymentVault.sol)
 **설명**
@@ -180,7 +180,7 @@ TODO
 
 **오프체인 사용**
 
-TODO
+TODO (작성 예정)
 
 ### [`PauserRegistry`](https://github.com/Layr-Labs/eigenlayer-contracts/blob/ac57bc1b28c83d9d7143c0da19167c148c3596a3/src/contracts/permissions/PauserRegistry.sol)
 
@@ -194,7 +194,7 @@ TODO
 
 **오프체인 사용**
 
-TODO
+TODO (작성 예정)
 
 ### [`BLSApkRegistry`](https://github.com/Layr-Labs/eigenlayer-middleware/blob/2f7c93e38f56f292f247981a52bd3619a16b9918/src/BLSApkRegistry.sol)
 
@@ -207,7 +207,7 @@ TODO
 
 **오프체인 사용**
 
-TODO
+TODO (작성 예정)
 
 ### [`IndexRegistry`](https://github.com/Layr-Labs/eigenlayer-middleware/blob/2f7c93e38f56f292f247981a52bd3619a16b9918/src/IndexRegistry.sol)
 
@@ -219,7 +219,7 @@ TODO
 
 **오프체인 사용**
 
-TODO
+TODO (작성 예정)
 
 ### [`StakeRegistry`](https://github.com/Layr-Labs/eigenlayer-middleware/blob/2f7c93e38f56f292f247981a52bd3619a16b9918/src/StakeRegistry.sol)
 
@@ -244,7 +244,7 @@ TODO
 
 **오프체인 사용**
 
-TODO
+TODO (작성 예정)
 
 ### [`SocketRegistry`](https://github.com/Layr-Labs/eigenlayer-middleware/blob/2f7c93e38f56f292f247981a52bd3619a16b9918/src/SocketRegistry.sol)
 
@@ -256,7 +256,7 @@ TODO
 
 **오프체인 사용**
 
-TODO
+TODO (작성 예정)
 
 ### [`OperatorStateRetriever`](https://github.com/Layr-Labs/eigenlayer-middleware/blob/2f7c93e38f56f292f247981a52bd3619a16b9918/src/OperatorStateRetriever.sol)
 **설명**
@@ -269,18 +269,18 @@ N/A
 
 **오프체인 사용**
 
-TODO
+TODO (작성 예정)
 
 ### [`EigenDARegistryCoordinator`](https://github.com/Layr-Labs/eigenda/blob/98a17e884de40a18ed9744e709ccc109adf273d3/contracts/src/core/EigenDARegistryCoordinator.sol)
 
 **설명**
 
 이 컨트랙트는 EigenDA의 스테이크, BLS 키, 인덱스, 소켓 레지스트리에 걸친 오퍼레이터 라이프사이클을 조율하며 다음을 처리한다.
-- registration, deregistration
-- churning
-- stake-updates
-- quorum creation/config
-- historical quorum-bitmap tracking
+- 등록·등록 해제 (registration, deregistration)
+- 처닝 (churning)
+- 스테이크 업데이트 (stake-updates)
+- 쿼럼 생성·설정 (quorum creation/config)
+- 과거 쿼럼 비트맵 추적 (historical quorum-bitmap tracking)
 
 **액세스 관리**
 
@@ -291,7 +291,7 @@ TODO
 
 **오프체인 사용**
 
-TODO
+TODO (작성 예정)
 
 ### [`EigenDAEjectionsManager`](https://github.com/Layr-Labs/eigenda/blob/98a17e884de40a18ed9744e709ccc109adf273d3/contracts/src/periphery/ejection/EigenDAEjectionManager.sol)
 
@@ -304,7 +304,7 @@ TODO
 
 **오프체인 사용**
 
-TODO
+TODO (작성 예정)
 
 ### [`CertVerifierRouter`](https://github.com/Layr-Labs/eigenda/blob/98a17e884de40a18ed9744e709ccc109adf273d3/contracts/src/integrations/cert/router/EigenDACertVerifierRouter.sol)
 

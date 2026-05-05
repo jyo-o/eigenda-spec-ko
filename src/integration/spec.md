@@ -12,11 +12,11 @@
 
 스펙 전반에 걸쳐 다음 다이어그램들을 참조한다.
 
-### High Level Diagram
+### 상위 수준 다이어그램 (High Level Diagram)
 
 ![image.png](../assets/integration/high-level-diagram.png)
 
-### Sequence Diagram
+### 시퀀스 다이어그램 (Sequence Diagram)
 
 ```mermaid
 sequenceDiagram
@@ -75,6 +75,6 @@ sequenceDiagram
   deactivate V
 ```
 
-### Ultra High Resolution Diagram
+### 초고해상도 다이어그램 (Ultra High Resolution Diagram)
 
 ![image.png](../assets/integration/ultra-high-res-diagram.png)

@@ -10,7 +10,7 @@
     - *옵티미스틱 검증 (Optimistic Verification)*: `DACert`가 최악의 경우 챌린지에서만 검증되는 경우
 
 
-## Secure Dispersal
+## 안전한 분산 전송 (Secure Dispersal)
 
 ### 다이어그램
 ![image.png](../../assets/integration/secure-blob-dispersal.png)
@@ -90,7 +90,7 @@ enum BlobStatus {
 
 *OP 구현에 대한 자세한 내용은 [here](https://github.com/ethereum-optimism/specs/issues/434), Arbitrum에 대한 자세한 내용은 [here](https://hackmd.io/@epociask/SJUyIZlZkx)를 참고하라.*
 
-### BlobStatusReply → Cert
+### BlobStatusReply → Cert (블롭 상태 응답 → 인증서)
 
 > **구현 노트**: EigenDA 스펙이 의무화하지는 않지만, 디스퍼서가 cert를 직접 반환하지 않으므로 클라이언트는 현재 `BlobStatusReply`의 필드들로부터 `DACert`를 재구성해야 한다. 이 변환은 [Ultra High Res Diagram](../spec.md#ultra-high-resolution-diagram)에서 시각화되어 있다.
 
@@ -150,7 +150,7 @@ def get_da_cert(blob_header_hash, operator_state_retriever, cert_version_uint8) 
 ```
 
 
-## Secure Retrieval
+## 안전한 조회 (Secure Retrieval)
 
 ### 시스템 다이어그램
 ![image.png](../../assets/integration/secure-blob-retrieval.png)

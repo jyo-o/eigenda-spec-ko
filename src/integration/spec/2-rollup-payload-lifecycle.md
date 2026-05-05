@@ -72,14 +72,14 @@ flowchart TD
 [**라이프사이클 단계(Lifecycle phases)**](./5-lifecycle-phases.md)
 
 - 시퀀서:
-    - `Encoding`: Payload → Blob
-    - `BlobHeader Construction`: Blob → BlobHeader
-    - `Dispersal`: (Blob, BlobHeader) → Certificate
-        - Certificate+Blob `Validation`
-        - 비정상 경로: EthDA로 `Failover`
-    - `Posting`: Certificate → Ethereum tx
+    - `Encoding` (인코딩): Payload → Blob
+    - `BlobHeader Construction` (블롭 헤더 구성): Blob → BlobHeader
+    - `Dispersal` (분산 전송): (Blob, BlobHeader) → Certificate
+        - Certificate+Blob `Validation` (인증서·블롭 검증)
+        - 비정상 경로: EthDA로 `Failover` (페일오버)
+    - `Posting` (게시): Certificate → Ethereum tx
 - 밸리데이터 (시퀀서의 정확한 역방향):
-    - `Reading`: Ethereum tx → Certificate
-    - `Retrieval`: Certificate → Blob
-        - Certificate+Blob `Validation`
-    - `Decoding`: Blob → Payload
+    - `Reading` (읽기): Ethereum tx → Certificate
+    - `Retrieval` (조회): Certificate → Blob
+        - Certificate+Blob `Validation` (인증서·블롭 검증)
+    - `Decoding` (디코딩): Blob → Payload
