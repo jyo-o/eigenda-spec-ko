@@ -15,7 +15,7 @@
 
 ### 현재 구현
 
-- **EigenDA Proxy (EigenDA 프록시)**
+- **EigenDA Proxy**
 - **OP EigenDA 보안 통합** ([Hokulea](https://github.com/Layr-Labs/hokulea/tree/master))
 
 ### 도출 과정
@@ -48,18 +48,18 @@ EigenDA 도출 파이프라인의 모든 입력은 정확히 다음 상태 중 �
 
 검증이 실패하면 DA Cert는 폐기되고 다운스트림으로 아무것도 전달되지 않는다.
 
-#### 파싱 실패 (Parse Failed)
+#### Parse Failed
 - batcher가 잘못 직렬화되거나 인식할 수 없는 DA Cert를 제출
 
-#### 최신성 검사 실패 (Recency Check Failed)
+#### Recency Check Failed
 - DA Cert가 reference block number + 최신성 윈도우 (recency window)를 지나서 롤업 인박스 (inbox)에 도착
 - Host가 실패를 유발하는 잘못된 recency window 크기를 제공
 
-#### 인증서 유효성 검사 실패 (Cert Validity Check Failed)
+#### Cert Validity Check Failed
 - DA Cert가 [quorum-attestation constraint](../spec/6-secure-integration.md#2-cert-validation)를 만족하지 못하거나 DA Cert의 `offchain derivation version`이 `EigenDACertVerifier`의 바이트코드에 저장된 불변값과 다름. 자세한 내용은 [upgrade](./7-upgrade.md)를 참고하라.
 - Host가 프리이미지 오라클을 통해 잘못된 유효성 정보를 제공
 
-#### 블롭 디코딩 실패 (Decode Blob Failed)
+#### Decode Blob Failed
 - EigenDA 블롭이 [spec](../spec/3-data-structs.md#data-structs)에 따라 롤업 페이로드로 다시 디코딩될 수 없음
 - 원인:
   - Host 또는 batcher가 의도적으로 인코딩을 손상시킴
@@ -150,7 +150,7 @@ certL1InclusionBlock - cert.RBN <= RecencyWindowSize
 
 통합이 버전 >= 4의 DA Cert를 사용한다면, RecencyWindowSize는 `offchainDerivationVersion`에 의해 결정된다. `offchainDerivationVersion=0`인 경우, RecencyWindowSize는 14400 Ethereum 블록(12초 블록 생성 시간 가정)이며, 대략 48시간에 해당한다. V4 이전의 어떤 DA Cert도 (`offchainDerivationVersion` 필드가 레거시 DA Cert에 없으므로) 최신성 검사가 이루어지지 않는다(즉, `RecencyWindowSize=0`).
 
-### 2. 인증서 검증 (Cert Validation)
+### 2. Cert Validation
 
 Cert 검증은 `EigenDACertVerifier` 컨트랙트 안에서 수행된다. EigenDA가 그대로 배포하지만, 롤업이 수정해 직접 배포할 수도 있다. 구체적으로 [checkDACert](https://github.com/Layr-Labs/eigenda/blob/2414ed6f11bd28bc631eab4da3d6b576645801b0/contracts/src/periphery/cert/EigenDACertVerifier.sol#L46-L56)이 검증의 진입점이다. 이는 일반 ETH 트랜잭션 중에 호출될 수도 있고(EigenDA V1이 했던 페시미스틱 "브릿징" 또는 Blob Field Element를 one-step-proof의 [preimage contract](https://specs.optimism.io/fault-proof/index.html#pre-image-oracle)에 업로드할 때), [Steel](https://docs.beboundless.xyz/developers/steel/what-is-steel)이나 [Sp1CC](https://succinctlabs.github.io/sp1-contract-call/) 같은 라이브러리를 사용해 zk 증명될 수도 있다.
 
@@ -207,7 +207,7 @@ cert 검증 업그레이드에 대한 자세한 내용은 [section](#upgradable-
 
 검증 후, EigenDA 블롭 도출은 [encoded payload](./3-data-structs.md/#encodedpayload)를 원래 롤업 페이로드로 디코딩한다. 어떤 검사라도 실패하면 프리이미지 오라클에서 반환된 블롭을 폐기한다. 절차는 다음과 같다.
 
-- checkLenInvariant (길이 불변식 확인)
+- checkLenInvariant
   - 인코딩된 페이로드 크기 ≥ 인코딩된 페이로드 헤더 크기.
   - 인코딩된 페이로드는 2의 거듭제곱 개수의 32바이트 필드 원소를 담는다(유효한 크기: 32, 64, 128, 256, …). 클라이언트 [implementation](https://github.com/Layr-Labs/eigenda/blob/57ed95ce77a57c53341cad10233ca2f29b29c0f5/api/clients/v2/coretypes/encoded_payload.go#L152) 참고.
 - decodeHeader: (첫 32바이트 필드 원소)
@@ -215,7 +215,7 @@ cert 검증 업그레이드에 대한 자세한 내용은 [section](#upgradable-
   - 첫 바이트가 0x00이어서 처음 32바이트가 유효한 필드 원소를 형성.
   - 인코딩 버전이 알려져 있어야 함(현재 0x00).
   - 주장된 원래 롤업 페이로드 크기를 반환.
-- decodePayload (페이로드 디코딩)
+- decodePayload
   - 내부 패딩 제거(매 32바이트 워드의 첫 바이트를 버림).
   - 디코딩된 크기가 주장된 길이 이상이어야 함.
 
@@ -240,7 +240,7 @@ router는 보통 업그레이드 가능한 admin proxy 뒤에 배포되며, 일�
 
 ### 롤업 스택 보안 통합
 
-| 검증 항목           | Nitro V1       | OP V1 (신뢰형)  | Nitro V2       | OP V2                                                                                |
+|                     | Nitro V1       | OP V1 (trusted) | Nitro V2       | OP V2                                                                                |
 | ------------------- | -------------- | ---------------- | -------------- | ------------------------------------------------------------------------------------ |
 | Cert 검증   | SequencerInbox | x                | one-step proof | one-step proof: blob field element 업로드 시 preimage oracle 컨트랙트에서 수행 |
 | Blob 검증   | one-step proof | x                | one-step proof | one-step proof                                                                       |

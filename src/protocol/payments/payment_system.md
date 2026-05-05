@@ -113,7 +113,7 @@ leaky bucket 알고리즘은 시스템 재시작 간에 예약 사용량 상태�
 
 ## 3. 클라이언트 결제 전략
 
-### 3.1 결제 헤더 (Payment Header)
+### 3.1 Payment Header
 
 각 분산 전송 요청은 [PaymentHeader](../../../../../api/proto/common/v2/common_v2.proto#L111)를 포함하며 내용은 다음과 같다.
 - `account_id`: 결제 계정을 식별하는 Ethereum 주소

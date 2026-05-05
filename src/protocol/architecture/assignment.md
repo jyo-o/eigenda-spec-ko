@@ -77,7 +77,7 @@ type Assignment struct {
 
 **핵심 함수:**
 
-**1. 쿼럼 단위 할당 계산 — GetAssignmentsForQuorum (`core/v2/assignment.go:40-90`)**
+**1. GetAssignmentsForQuorum (`core/v2/assignment.go:40-90`)**
 
 결정적 순서를 사용해 단일 쿼럼의 청크를 할당한다.
 
@@ -96,7 +96,7 @@ func GetAssignmentsForQuorum(
 4. 오프셋 0부터 시작하는 연속 인덱스를 할당한다.
 5. 할당과 정렬된 오퍼레이터 목록을 반환한다.
 
-**2. 쿼럼 할당 추가 — AddAssignmentsForQuorum (`core/v2/assignment.go:99-161`)**
+**2. AddAssignmentsForQuorum (`core/v2/assignment.go:99-161`)**
 
 기준선 할당과의 중첩을 최대화한다.
 
@@ -113,7 +113,7 @@ func AddAssignmentsForQuorum(
 - **1단계 (Lines 115-136):** 각 오퍼레이터에 대해, 이 쿼럼에 배정된 수까지 기준선 인덱스를 재사용한다.
 - **2단계 (Lines 145-158):** 더 많은 청크가 필요한 오퍼레이터에게 미사용 인덱스를 분배한다.
 
-**3. 할당 병합 및 상한 적용 — MergeAssignmentsAndCap (`core/v2/assignment.go:167-220`)**
+**3. MergeAssignmentsAndCap (`core/v2/assignment.go:167-220`)**
 
 ```go
 func MergeAssignmentsAndCap(
@@ -124,7 +124,7 @@ func MergeAssignmentsAndCap(
 
 모든 쿼럼 할당을 병합하고 `maxChunks = NumChunks / CodingRate`에서 상한을 적용한다.
 
-**4. 블롭 단위 할당 조회 — GetAssignmentsForBlob (`core/v2/assignment.go:227-266`)**
+**4. GetAssignmentsForBlob (`core/v2/assignment.go:227-266`)**
 
 전체 다중 쿼럼 할당을 조율하는 메인 진입점이다.
 

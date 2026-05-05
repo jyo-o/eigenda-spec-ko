@@ -40,9 +40,9 @@ versionedBlobParams = [
 
 각 쿼럼에 실제로 등록할 수 있는 밸리데이터 수는 `OperatorSetParam` 구조체의 온체인 `maxOperatorCount` 파라미터로 별도로 제어된다. 현재 쿼럼별 온체인 한도는 다음과 같다.
 
-- Quorum 0 (ETH): 밸리데이터 200명
-- Quorum 1 (EIGEN): 밸리데이터 200명
-- Quorum 2 (커스텀, Custom): 밸리데이터 15명
+- Quorum 0 (ETH): 200 validators
+- Quorum 1 (EIGEN): 200 validators
+- Quorum 2 (Custom): 15 validators
 
 쿼럼별 한도는 이 상한을 넘지 않는 한, 블롭 파라미터나 보안 임계값을 변경하지 않고도 거버넌스로 조정할 수 있다.
 
@@ -87,9 +87,9 @@ $$
 하지만 현실에서는 청크 할당이 이산적이기 때문에 손실이 발생한다. 밸리데이터에 할당된 청크 비율은 그 밸리데이터의 스테이크 비율보다 **작을 수 있다**.  
 
 예를 들어 청크가 10개이고 밸리데이터가 3명이며, 각자가 스테이크의 1/3씩을 가진다고 하자. 할당 알고리즘을 사용하면 다음과 같을 수 있다.  
-- Validator 1 → 청크 4개
-- Validator 2 → 청크 3개
-- Validator 3 → 청크 3개
+- Validator 1 → 4 chunks  
+- Validator 2 → 3 chunks  
+- Validator 3 → 3 chunks  
 
 여기서 Validator 2는 스테이크의 33%를 가지지만 청크는 30%만 가진다. 이러한 손실이 재구성 임계값 충족 여부를 좌우할 수 있다.  
 
@@ -142,7 +142,7 @@ BFT 보안 모델에서 `SafetyThreshold`와 `LivenessThreshold`는 클라이언
 
 독자의 참고를 위해, 재구성 임계값이 22%라고 가정했을 때의 보안 임계값 표를 아래에 제시한다.
 
-| 확정 임계값 (Confirmation Threshold) | 세이프티 임계값 (Safety Threshold) | 라이브니스 임계값 (Liveness Threshold) |
+| Confirmation Threshold | Safety Threshold | Liveness Threshold |
 | :------: | :------: | :------: |
 |  55%    |  33%  |   45%  |
 |  60%    |  38%  |   40%  |
@@ -164,7 +164,7 @@ BFT 보안 모델에서 `SafetyThreshold`와 `LivenessThreshold`는 클라이언
 또한 `securityThresholds.confirmationThreshold`와 `securityThresholds.adversaryThreshold`는 percent 단위로 표현되며, 저장된 정수값이 곧 해당 퍼센트다. 
 예를 들어 `securityThresholds.confirmationThreshold = 55`는 `ConfirmationThreshold = 55%`를 의미한다.
 
-**1. 세이프티 임계값 (Safety Threshold)**
+**1. Safety Threshold**
 
 위의 부등식 (1)에 대한 검사는 다음과 같이 구현된다([코드 참조](https://github.com/Layr-Labs/eigenda/blob/b06b0bf50917bb6aa1967d1dc12d5b7de815562f/contracts/src/integrations/cert/libraries/EigenDACertVerificationLib.sol#L163)).
 
@@ -198,7 +198,7 @@ if (!(lhs >= rhs)) {
 앞서 `ReconstructionThreshold = (c / (c - n)) * γ, (c > n)`임을 기억하라([재구성 임계값](#reconstruction-threshold) 참고).
 따라서 위 부등식은 앞 절의 부등식 (1)과 정확히 동일하다.  
 
-**2. 라이브니스 임계값 (Liveness Threshold)**
+**2. Liveness Threshold**
 
 `LivenessThreshold`는 코드에 직접 등장하지 않지만, 사용자는 confirmation `ConfirmationThreshold`를 설정할 때 방정식 (2)를 염두에 두어야 한다. 
 

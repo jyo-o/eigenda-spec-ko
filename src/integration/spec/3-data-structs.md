@@ -4,13 +4,13 @@
 
 ![image.png](../../assets/integration/payload-to-blob-encoding.png)
 
-### Payload (페이로드)
+### Payload
 
 클라이언트의 `payload`는 EigenDA 클라이언트가 사용 가능하게 만들고 싶은 어떤 데이터 조각이든 될 수 있다. 옵티미스틱 (optimistic) 롤업에서는 압축된 트랜잭션 배치(frame)일 것이다. (대부분의) zk-롤업에서는 압축된 상태 전이가 될 것이다. AVS의 경우 증명, 사진, 또는 임의의 데이터일 수 있다.
 
 `payload`는 분산 전송되기 위해 EigenDA 블롭 (blob) 안에 들어갈 수 있어야 한다. 허용되는 블롭 크기는 [Blob](#blob) 섹션을 참고하라.
 
-### EncodedPayload (인코딩된 페이로드)
+### EncodedPayload
 
 `encodedPayload`는 인코딩된 페이로드 헤더가 prefix로 붙은 `payload`의 bn254 인코딩이다. 명확성을 위해 이름이 붙여진 중간 처리 산출물이다. 인코딩은 EigenDA 블롭과 동일한 제약을 따른다.
 
@@ -20,7 +20,7 @@
 
 헤더는 원래 페이로드로 다시 디코딩하기 위해 필요한 메타데이터를 담는다. encoded payload 안에 포함되므로 헤더 역시 유효한 필드 원소들로 표현 가능해야 한다. 현재 헤더는 32바이트를 차지한다. 첫 바이트는 0x00(유효한 필드 원소를 이루도록), 그 뒤에 인코딩 version_byte와 원래 페이로드 크기를 나타내는 4바이트가 따른다. eigenda 저장소에 제공된 golang 페이로드 클라이언트는 현재 [encoding version 0x0](https://github.com/Layr-Labs/eigenda/blob/f591a1fe44bced0f17edef9df43aaf13929e8508/api/clients/codecs/blob_codec.go#L12)만 지원한다. 나머지 26바이트는 0이어야 한다.
 
-#### 페이로드 인코딩 버전 0x0 (Encoding Payload Version 0x0)
+#### Encoding Payload Version 0x0
 
 Version 0x0은 원래 페이로드를 필드 원소 시퀀스로 변환하는 다음과 같은 절차를 명시한다.
 - 페이로드의 매 31바이트마다 0 바이트를 하나 삽입해 유효한 필드 원소가 되는 32바이트 값을 생성한다.
@@ -39,7 +39,7 @@ Version 0x0은 원래 페이로드를 필드 원소 시퀀스로 변환하는 �
     [0x00, 'h', 'e', 'l', 'l', 'o', 0x00 * 26]
 ```
 
-### PayloadPolynomial (페이로드 다항식)
+### PayloadPolynomial
 
 EigenDA는 [KZG commitments](https://dankradfeist.de/ethereum/2020/06/16/kate-polynomial-commitments.html)를 사용하며, 이는 함수에 대한 커미트먼트를 나타낸다. 추상적으로 말하면, encodedPayload를 다항식으로 표현해야 한다. 두 가지 선택지가 있다. 데이터를 다항식의 coefficient로 보거나, evaluation으로 보는 것이다. 두 표현 사이를 변환하기 위해 [FFTs](https://vitalik.eth.limo/general/2019/05/12/fft.html)를 사용하며, 이는 데이터가 2의 거듭제곱 길이여야 한다. 따라서 `PolyEval`과 `PolyCoeff`는 모두 `encodedPayload`이며 원하는 대로 해석된다고 정의한다.
 
@@ -54,13 +54,13 @@ Ethereum이 4844 블롭을 다항식의 evaluation으로 다루는 반면, Eigen
 
 일반적으로 옵티미스틱 롤업은 데이터를 evaluation으로 해석한다. 이렇게 하면 한 번에 하나의 필드 원소(32바이트 청크)를 드러내는 점 오프닝 증명을 만들 수 있어, 인터랙티브 부정 증명에 필요하다(예: [optimism이 4844 블롭을 부정 증명하는 방식](https://specs.optimism.io/fault-proof/index.html#type-5-global-eip-4844-point-evaluation-key) 참고). 반면 ZK 롤업은 점 오프닝 증명이 필요 없으므로 추가 IFFT 계산 비용을 절약하고 데이터를 직접 coefficient로 해석할 수 있다.
 
-### Blob (블롭)
+### Blob
 
 `blob`은 길이가 2의 거듭제곱인 bn254 필드 원소 배열이다. EigenDA 네트워크는 이를 다항식의 coefficient를 담는 것으로 해석한다(반면 Ethereum은 [블롭을 다항식의 evaluation으로 다룬다](https://github.com/ethereum/consensus-specs/blob/dev/specs/deneb/polynomial-commitments.md#cryptographic-types)).
 
 `encodedPayload`는 직접 또는 자체에 IFFT를 적용해 `blob`으로 변환될 수 있다. 현재 크기는 16MiB로 제한된다. 최소 크기는 없지만, 128KiB보다 작은 블롭도 128KiB로 과금된다.
 
-### BlobHeader (블롭 헤더)
+### BlobHeader
 
 `blobHeader`는 `DisperseBlob` 요청의 일부로 `blob`과 함께 제출되며, 그 ABI 인코딩의 해시([`blobKey`](#blobkey-blob-header-hash), `blobHeaderHash`라고도 함)가 블롭 분산 전송의 고유 식별자 역할을 한다. 이 식별자는 블롭을 조회하는 데 사용된다.
 
@@ -68,14 +68,14 @@ Ethereum이 4844 블롭을 다항식의 evaluation으로 다루는 반면, Eigen
 
 이 구조체에 대한 자세한 내용은 eigenda [protobufs](https://github.com/Layr-Labs/eigenda/blob/master/api/proto/disperser/v2/disperser_v2.proto)를 참고하라.
 
-#### Version (버전)
+#### Version
 `blobHeader` 버전은 [`EigenDAThresholdRegistry`](./4-contracts.md#eigendathreshold-registry) 컨트랙트에 정의된 `versionedBlobParams` 구조체 중 하나를 가리킨다.
 
-#### QuorumNumbers (쿼럼 번호)
+#### QuorumNumbers
 
 `QuorumNumbers`는 블롭에 서명하고 사용 가능하게 만드는 데 필요한 쿼럼 (quorum) 목록을 나타낸다. Quorum 0은 ETH 쿼럼, Quorum 1은 EIGEN 쿼럼을 나타내며 둘 다 항상 필요하다. 커스텀 쿼럼도 이 목록에 추가할 수 있다.
 
-#### BlobCommitment (블롭 커미트먼트)
+#### BlobCommitment
 
 `BlobCommitment`는 EigenDA Blob에 대한 binding 커미트먼트다. length 필드 덕분에 `BlobCommitment`는 단일 `Blob`을 고유하게 표현한다. binding 속성을 만족시키기 위해 length 필드가 kzgCommitment에 추가된다. 이는 디스퍼서가 EigenDA 밸리데이터에게 받은 청크가 원래 블롭(또는 그 Reed-Solomon 확장)에 속한다는 것을 증명하는 데 사용된다.
 
@@ -104,7 +104,7 @@ message BlobCommitment {
 > 여기서 length는 블롭의 길이(2의 거듭제곱)이며, 이는 `blob` 내부에서 `PayloadHeader`의 일부로 인코딩되는 payload_length와는 다르다([encoding section](#encoding) 참고).
 > 
 
-**PaymentHeader (결제 헤더)**
+**PaymentHeader**
 
 paymentHeader는 네트워크로의 블롭 분산 전송이 어떻게 결제될지를 명시한다. 결제 모드는 두 가지로, 무허가형 pay-per-blob 모델과 허가형 reserved-bandwidth 방식이 있다. 자세한 내용은 [Payments](https://docs.eigenda.xyz/core-concepts/payments#high-level-design) 릴리스 문서를 참고하라. 여기서는 이 3개 필드를 어떻게 설정하는지만 설명한다.
 
@@ -128,7 +128,7 @@ pay-per-blob을 원하는 사용자는 cumulative_payment를 설정해야 한다
 
 `account_id`의 현재 상태를 조회하기 위해 디스퍼서의 `GetPaymentState` 메서드에 RPC를 호출할 수 있다. 클라이언트는 시작 시 이 정보를 조회해 캐시한 다음, 분산 전송할 때 수동으로 업데이트할 수 있다. 이렇게 하면 자신의 reserved bandwidth 사용량과 현재 cumulative_payment를 추적해 다음 분산 전송 시 올바르게 설정할 수 있다.
 
-### BlobKey (블롭 키, Blob Header Hash)
+### BlobKey (Blob Header Hash)
 
 `blobKey`(`blob_header_hash` 또는 `blobHeaderHash`라고도 함)는 EigenDA 시스템 전반에서 _주 조회 키_ 역할을 한다. 블롭 분산 전송을 고유하게 식별하며, 분산 전송 상태 조회, 네트워크에서의 블롭 조회, 블롭과 그 인증서 연결에 사용된다. `blobKey`는 ABI 인코딩된 `BlobHeader`의 keccak256 해시로 계산되며, 온체인 (onchain) 검증에 사용되는 `blob_header_hash`와 암호학적으로 동일하다.
 
@@ -225,7 +225,7 @@ Blazer EigenDA 네트워크 업그레이드 이후, V2, V3, V4 세 가지 DACert
 - EigenDACertV3: [contract](https://github.com/Layr-Labs/eigenda/blob/cf8e5b5402427048c49f3a1c1ded29c7302acd63/contracts/src/integrations/cert/EigenDACertTypes.sol#L11)에 정의되어 있다. EigenDACertV2와 동일한 멤버를 담지만 순서가 다르다. `BatchHeaderV2`가 첫 번째 멤버로 등장한다.
 - EigenDACertV4: 끝에 추가된 offchainDerivationVersion이라는 추가 uint16 필드를 제외하면 EigenDACertV3와 동일하다. [contract](https://github.com/Layr-Labs/eigenda/blob/d2101b3c12a92bcb3b0ba129dc9676434ab490bc/contracts/src/integrations/cert/EigenDACertTypes.sol#L18) 참고.
 
-### AltDACommitment (대안 DA 커미트먼트)
+### AltDACommitment
 
 각 롤업 스택의 도출 (derivation) 파이프라인이 이해할 수 있도록 인코딩된 `DACert`는 헤더 바이트가 prefix로 붙어 각 스택에 맞는 [`altda-commitment`](https://github.com/Layr-Labs/eigenda/tree/master/api/proxy?tab=readme-ov-file#rollup-commitment-schemas)로 변환되어야 한다.
 

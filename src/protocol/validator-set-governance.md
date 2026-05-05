@@ -14,7 +14,7 @@ EigenDA의 밸리데이터 집합 거버넌스는 밸리데이터의 진입과 �
 
 ### 1.1 프로토콜 행위자
 
-| 행위자 (Actor) | 역할 (Role) | 구현 (Implementation) |
+| Actor | Role | Implementation |
 |-------|------|----------------|
 | **Ejector** (Disperser) | 밸리데이터 성능을 모니터링하고 퇴출을 시작함 | [`ejector/`](https://github.com/Layr-Labs/eigenda/tree/master/ejector) |
 | **Ejectee** (Validator) | 퇴출 시도를 감시하고 부당한 퇴출에 대응함 | [`node/ejection/ejection_sentinel.go`](https://github.com/Layr-Labs/eigenda/blob/master/node/ejection/ejection_sentinel.go) |
@@ -98,7 +98,7 @@ ejectee.lastProceedingInitiated = uint64(block.timestamp);
 
 밸리데이터는 신뢰된 디스퍼서 목록을 통해 구성 가능한 두 가지 모드 중 하나로 동작한다.
 
-| 모드 (Mode) | 조건 (Condition) | 동작 (Behavior) |
+| Mode | Condition | Behavior |
 |------|-----------|----------|
 | **Mode 1** | Ejector가 신뢰된 디스퍼서 목록에 있음 | 취소를 보내지 않음(validator가 ejector의 판단을 신뢰함) |
 | **Mode 2** | Ejector가 신뢰된 디스퍼서 목록에 없음 | 밸리데이터가 온라인이고 규격에 맞는 소프트웨어 버전을 실행 중이면 취소 |
@@ -136,7 +136,7 @@ ejectee.lastProceedingInitiated = uint64(block.timestamp);
 
 ### 1.7 프로토콜 파라미터
 
-| 파라미터 (Parameter) | 값 (Value) | 설명 (Description) | 구현 (Implementation) |
+| Parameter | Value | Description | Implementation |
 |-----------|-------|-------------|----------------|
 | `RESPONSE_TIME` | 30 minutes | 취소 창 지속 시간 | [`EigenDAEjectionStorage.sol:40-42`](https://github.com/Layr-Labs/eigenda/blob/master/contracts/src/periphery/ejection/libraries/EigenDAEjectionStorage.sol#L40-L42)의 `delay` |
 | `EJECTION_COOL_DOWN` | 30 minutes | 같은 밸리데이터에 대한 퇴출 시도 간 최소 시간 | [`EigenDAEjectionStorage.sol:40-42`](https://github.com/Layr-Labs/eigenda/blob/master/contracts/src/periphery/ejection/libraries/EigenDAEjectionStorage.sol#L40-L42)의 `cooldown` |
@@ -147,14 +147,14 @@ ejectee.lastProceedingInitiated = uint64(block.timestamp);
 
 ### 1.9 구현 참조
 
-| 구성 요소 (Component) | 경로 (Path) |
+| Component | Path |
 |-----------|------|
-| 퇴출 서비스 (Ejector service) | [`ejector/`](https://github.com/Layr-Labs/eigenda/tree/master/ejector) |
-| 퇴출 센티넬 (Ejection sentinel) | [`node/ejection/ejection_sentinel.go`](https://github.com/Layr-Labs/eigenda/blob/master/node/ejection/ejection_sentinel.go) |
-| 퇴출 매니저 컨트랙트 (Ejection manager contract) | [`contracts/src/periphery/ejection/EigenDAEjectionManager.sol`](https://github.com/Layr-Labs/eigenda/blob/master/contracts/src/periphery/ejection/EigenDAEjectionManager.sol) |
-| 퇴출 라이브러리 (Ejection library) | [`contracts/src/periphery/ejection/libraries/EigenDAEjectionLib.sol`](https://github.com/Layr-Labs/eigenda/blob/master/contracts/src/periphery/ejection/libraries/EigenDAEjectionLib.sol) |
-| 퇴출 타입 (Ejection types) | [`contracts/src/periphery/ejection/libraries/EigenDAEjectionTypes.sol`](https://github.com/Layr-Labs/eigenda/blob/master/contracts/src/periphery/ejection/libraries/EigenDAEjectionTypes.sol) |
-| 퇴출 스토리지 (Ejection storage) | [`contracts/src/periphery/ejection/libraries/EigenDAEjectionStorage.sol`](https://github.com/Layr-Labs/eigenda/blob/master/contracts/src/periphery/ejection/libraries/EigenDAEjectionStorage.sol) |
+| Ejector service | [`ejector/`](https://github.com/Layr-Labs/eigenda/tree/master/ejector) |
+| Ejection sentinel | [`node/ejection/ejection_sentinel.go`](https://github.com/Layr-Labs/eigenda/blob/master/node/ejection/ejection_sentinel.go) |
+| Ejection manager contract | [`contracts/src/periphery/ejection/EigenDAEjectionManager.sol`](https://github.com/Layr-Labs/eigenda/blob/master/contracts/src/periphery/ejection/EigenDAEjectionManager.sol) |
+| Ejection library | [`contracts/src/periphery/ejection/libraries/EigenDAEjectionLib.sol`](https://github.com/Layr-Labs/eigenda/blob/master/contracts/src/periphery/ejection/libraries/EigenDAEjectionLib.sol) |
+| Ejection types | [`contracts/src/periphery/ejection/libraries/EigenDAEjectionTypes.sol`](https://github.com/Layr-Labs/eigenda/blob/master/contracts/src/periphery/ejection/libraries/EigenDAEjectionTypes.sol) |
+| Ejection storage | [`contracts/src/periphery/ejection/libraries/EigenDAEjectionStorage.sol`](https://github.com/Layr-Labs/eigenda/blob/master/contracts/src/periphery/ejection/libraries/EigenDAEjectionStorage.sol) |
 
 ---
 

@@ -29,7 +29,7 @@ disperser.v2.Disperser.GetBlobStatus
 disperser.v2.Disperser.GetPaymentState
 ```
 
-### Relay (릴레이)
+### Relay
 
 Relay 역시 [grpc service](https://github.com/Layr-Labs/eigenda/blob/ce89dab18d2f8f55004002e17dd3a18529277845/api/proto/relay/relay.proto#L10) 엔드포인트를 제공한다.
 
