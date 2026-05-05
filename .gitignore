@@ -1,1 +1,5 @@
-book
+book/
+book.toml.bak
+book.toml.tmp
+*.tmp
+.DS_Store

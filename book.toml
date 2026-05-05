@@ -23,9 +23,4 @@ after = ["links"]
 # This requires the mdbook-mermaid crate to be installed.
 command = "mdbook-mermaid"
 
-[preprocessor.last-changed]
-# Preprocesses the mdbook to add a page's last change date and a link to the gh commit on every page.
-# It adds a "Last change" footer which is defined in "last-changed.css".
-# See https://github.com/badboy/mdbook-last-changed for more information.
-# This requires the mdbook-last-changed crate to be installed.
-renderer = ["html"]
+# [preprocessor.last-changed] disabled: not essential for translated copy
